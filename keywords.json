@@ -1,0 +1,298 @@
+{
+    "keywords": [{
+            "phrase": "help me",
+            "alert": "Emergency: Someone needs help",
+            "threshold": 0.82
+        },
+        {
+            "phrase": "i need help",
+            "alert": "Possible request for help detected",
+            "threshold": 0.82
+        },
+        {
+            "phrase": "call the police",
+            "alert": "Police assistance requested",
+            "threshold": 0.82
+        },
+        {
+            "phrase": "call an ambulance",
+            "alert": "Medical emergency detected",
+            "threshold": 0.80
+        },
+        {
+            "phrase": "fire emergency",
+            "alert": "Fire emergency detected",
+            "threshold": 0.82
+        },
+        {
+            "phrase": "save me",
+            "alert": "Emergency: Person asking to be saved",
+            "threshold": 0.82
+        },
+        {
+            "phrase": "i am in danger",
+            "alert": "Danger alert detected",
+            "threshold": 0.80
+        },
+        {
+            "phrase": "stop please",
+            "alert": "Distress signal detected",
+            "threshold": 0.82
+        },
+        {
+            "phrase": "i need medical help",
+            "alert": "Medical assistance required",
+            "threshold": 0.80
+        },
+        {
+            "phrase": "emergency",
+            "alert": "Emergency keyword detected",
+            "threshold": 0.90
+        },
+        {
+            "phrase": "someone is hurt",
+            "alert": "Injury reported",
+            "threshold": 0.82
+        },
+        {
+            "phrase": "please rescue me",
+            "alert": "Emergency: Person requesting rescue",
+            "threshold": 0.82
+        },
+        {
+            "phrase": "somebody call the police",
+            "alert": "Police assistance requested",
+            "threshold": 0.82
+        },
+        {
+            "phrase": "get me an ambulance",
+            "alert": "Urgent medical assistance requested",
+            "threshold": 0.80
+        },
+        {
+            "phrase": "there is a fire",
+            "alert": "Fire emergency detected",
+            "threshold": 0.82
+        },
+        {
+            "phrase": "i am scared",
+            "alert": "Possible distress detected",
+            "threshold": 0.82
+        },
+        {
+            "phrase": "someone is threatening me",
+            "alert": "Possible threat detected",
+            "threshold": 0.82
+        },
+        {
+            "phrase": "please get me out of here",
+            "alert": "Possible emergency rescue requested",
+            "threshold": 0.82
+        },
+        {
+            "phrase": "i cannot escape",
+            "alert": "Possible confinement detected",
+            "threshold": 0.82
+        },
+        {
+            "phrase": "he is hurting me",
+            "alert": "Possible physical assault detected",
+            "threshold": 0.82
+        },
+        {
+            "phrase": "someone is trying to grab me",
+            "alert": "Possible physical threat detected",
+            "threshold": 0.82
+        },
+        {
+            "phrase": "i have been kidnapped",
+            "alert": "Possible kidnapping detected",
+            "threshold": 0.82
+        },
+        {
+            "phrase": "please send help quickly",
+            "alert": "Urgent assistance requested",
+            "threshold": 0.82
+        },
+        {
+            "phrase": "i am bleeding",
+            "alert": "Possible medical emergency detected",
+            "threshold": 0.82
+        },
+        {
+            "phrase": "i am choking",
+            "alert": "Possible choking emergency detected",
+            "threshold": 0.82
+        },
+        {
+            "phrase": "someone is unconscious",
+            "alert": "Unconscious person reported",
+            "threshold": 0.82
+        },
+        {
+            "phrase": "i am trapped",
+            "alert": "Possible confinement detected",
+            "threshold": 0.82
+        },
+        {
+            "phrase": "please don't hurt me",
+            "alert": "Possible physical threat detected",
+            "threshold": 0.82
+        },
+        {
+            "phrase": "leave me alone",
+            "alert": "Possible distress detected",
+            "threshold": 0.82
+        },
+        {
+            "phrase": "i need immediate assistance",
+            "alert": "Urgent assistance requested",
+            "threshold": 0.82
+        },
+        {
+            "phrase": "someone is following me",
+            "alert": "Possible stalking or threat detected",
+            "threshold": 0.82
+        },
+        {
+            "phrase": "he is attacking me",
+            "alert": "Possible physical assault detected",
+            "threshold": 0.82
+        },
+        {
+            "phrase": "i cannot breathe",
+            "alert": "Possible breathing emergency detected",
+            "threshold": 0.80
+        },
+        {
+            "phrase": "my friend is injured",
+            "alert": "Injury reported",
+            "threshold": 0.82
+        },
+        {
+            "phrase": "please protect me",
+            "alert": "Possible safety threat detected",
+            "threshold": 0.82
+        },
+        {
+            "phrase": "let me go",
+            "alert": "Possible request to be released detected",
+            "threshold": 0.82
+        },
+        {
+            "phrase": "police",
+            "alert": "Emergency keyword detected",
+            "threshold": 0.80
+        },
+        {
+            "phrase": "mujhe bachao",
+            "alert": "Possible request for help detected",
+            "threshold": 0.78
+        },
+        {
+            "phrase": "madad karo",
+            "alert": "Possible request for help detected",
+            "threshold": 0.78
+        },
+        {
+            "phrase": "mujhe yahan se nikalo",
+            "alert": "Possible emergency rescue requested",
+            "threshold": 0.78
+        },
+        {
+            "phrase": "koi police ko bulao",
+            "alert": "Police assistance requested",
+            "threshold": 0.78
+        },
+        {
+            "phrase": "meri madad ki zarurat hai",
+            "alert": "Emergency assistance requested",
+            "threshold": 0.78
+        },
+        {
+            "phrase": "woh mujhe zabardasti le ja raha hai",
+            "alert": "Possible abduction detected",
+            "threshold": 0.78
+        },
+        {
+            "phrase": "meri tabiyat bahut kharab hai",
+            "alert": "Possible medical emergency detected",
+            "threshold": 0.78
+        },
+        {
+            "phrase": "mujhe saans nahi aa rahi",
+            "alert": "Possible breathing emergency detected",
+            "threshold": 0.78
+        },
+        {
+            "phrase": "yahan aag lag gayi hai",
+            "alert": "Fire emergency detected",
+            "threshold": 0.78
+        },
+        {
+            "phrase": "koi meri madad karo",
+            "alert": "Emergency assistance requested",
+            "threshold": 0.78
+        },
+        {
+            "phrase": "mujhe turant police chahiye",
+            "alert": "Urgent police assistance requested",
+            "threshold": 0.78
+        },
+        {
+            "phrase": "woh mujhe maar raha hai",
+            "alert": "Possible physical assault detected",
+            "threshold": 0.78
+        },
+        {
+            "phrase": "main khatre mein hoon",
+            "alert": "Danger alert detected",
+            "threshold": 0.78
+        },
+        {
+            "phrase": "please meri jaan bachao",
+            "alert": "Emergency rescue requested",
+            "threshold": 0.78
+        },
+        {
+            "phrase": "mujhe chhod do",
+            "alert": "Possible request to be released detected",
+            "threshold": 0.78
+        },
+        {
+            "phrase": "koi ambulance bulao",
+            "alert": "Medical assistance requested",
+            "threshold": 0.78
+        },
+        {
+            "phrase": "main yahan phas gaya hoon",
+            "alert": "Possible confinement detected",
+            "threshold": 0.78
+        },
+        {
+            "phrase": "meri jaan ko khatra hai",
+            "alert": "Possible life-threatening danger detected",
+            "threshold": 0.78
+        },
+        {
+            "phrase": "bachao mujhe",
+            "alert": "Emergency rescue requested",
+            "threshold": 0.78
+        },
+        {
+            "phrase": "koi mujhe pareshan kar raha hai",
+            "alert": "Possible harassment detected",
+            "threshold": 0.78
+        },
+        {
+            "phrase": "please meri help karo",
+            "alert": "Emergency assistance requested",
+            "threshold": 0.78
+        },
+        {
+            "phrase": "police ko call karo",
+            "alert": "Police assistance requested",
+            "threshold": 0.78
+        }
+    ]
+}
