@@ -216,6 +216,13 @@ input[type="file"] { height: auto; padding: 8px; font-size: 11px; }
 .button-text { min-height: 34px; background: transparent; color: var(--accent-dark); }
 .button-text:hover:not(:disabled) { background: #f8eff1; }
 .profile-card .form-message { margin-bottom: 0; }
+.delete-account-section { margin-top: 24px; padding-top: 20px; border-top: 1px solid #f0d7dc; }
+.delete-account-section h3 { margin: 0 0 7px; color: #8d1731; font: 700 16px 'Manrope', sans-serif; }
+.delete-account-section > div > .muted { margin-bottom: 14px; }
+.delete-account-form { display: grid; max-width: 430px; gap: 10px; }
+.delete-account-form label { display: grid; gap: 6px; color: #504c52; font-size: 11px; font-weight: 600; }
+.delete-account-form .button-danger { margin-top: 0; }
+.delete-account-section .form-message { margin-bottom: 0; }
 
 .contacts-card, .sos-card { padding: 25px; }
 .section-heading {

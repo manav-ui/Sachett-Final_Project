@@ -92,6 +92,8 @@ test('serves the responsive app and health endpoint', async () => {
   assert.match(homePage, /Sachet/);
   assert.match(homePage, /id="profile-trigger"/);
   assert.match(homePage, /id="profile-view"[^>]*hidden/);
+  assert.match(homePage, /Delete account permanently/);
+  assert.match(homePage, /id="delete-account-password"/);
   assert.match(homePage, /Start Voice Recording/);
   assert.match(homePage, /STOP ALERT \(False Alarm\)/);
   assert.match(homePage, /type="module" src="\/app\.js"/);

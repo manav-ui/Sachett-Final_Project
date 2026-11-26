@@ -28,6 +28,7 @@ function showSignedOut() {
   state.activeAlert = null;
   state.pendingPhotoData = undefined;
   dom.profileForm.reset();
+  document.querySelector('#delete-account-form').reset();
   dom.profilePhotoPreview.hidden = true;
   dom.profilePhotoPreview.removeAttribute('src');
   dom.profileInitials.hidden = false;
@@ -38,6 +39,14 @@ function showSignedOut() {
   dom.welcomeMessage.textContent = 'Hello';
   dom.emergencyMessageInput.value = '';
   renderContacts();
+}
+
+export function handleAccountDeleted() {
+  stopLocationUpdates();
+  stopVoiceLocationUpdates();
+  state.activeAlert = null;
+  showSignedOut();
+  showMessage(dom.authFeedback, 'Your account and associated data have been deleted.');
 }
 
 async function loadAccountData() {

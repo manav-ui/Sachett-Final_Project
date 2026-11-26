@@ -11,8 +11,11 @@ const { createVoiceRoutes } = require('./voice-routes');
 const app = express();
 const database = createDatabase();
 const publicDirectory = path.join(__dirname, '..', 'public');
-const { router: authRouter, requireUser } = createAuthRouter(database);
-const { webhookRouter: voiceWebhookRouter, router: voiceRouter } = createVoiceRoutes(database);
+const voiceRoutes = createVoiceRoutes(database);
+const { webhookRouter: voiceWebhookRouter, router: voiceRouter } = voiceRoutes;
+const { router: authRouter, requireUser } = createAuthRouter(database, {
+  onAccountDeleted: voiceRoutes.stopForUser
+});
 
 app.locals.database = database;
 

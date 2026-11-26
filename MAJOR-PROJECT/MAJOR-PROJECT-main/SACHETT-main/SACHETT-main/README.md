@@ -11,7 +11,7 @@ npm install
 npm start
 ```
 
-Open `http://localhost:3000`, create an account with your name, and add your emergency contacts. Use the Profile section to update your name or upload a PNG, JPEG, or WebP profile picture (up to 2 MB). Sachet greets you by name and uses it in the default SOS text when no custom message is entered. Each account has its own profile, contacts, and alert history. Sign in with the same account on other devices to access that data.
+Open `http://localhost:3000`, create an account with your name, and add your emergency contacts. Use the Profile section to update your name or upload a PNG, JPEG, or WebP profile picture (up to 2 MB). The Profile section also lets you permanently delete your account and associated data after confirming your password. Sachet greets you by name and uses it in the default SOS text when no custom message is entered. Each account has its own profile, contacts, and alert history. Sign in with the same account on other devices to access that data.
 
 ## Hosting for multiple devices
 

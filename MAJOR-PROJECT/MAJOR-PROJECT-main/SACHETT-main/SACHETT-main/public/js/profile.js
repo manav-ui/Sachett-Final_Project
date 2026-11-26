@@ -36,7 +36,7 @@ export async function loadProfile() {
   dom.removeProfilePhotoButton.hidden = !data.profile.hasPhoto;
 }
 
-export function setupProfileHandlers() {
+export function setupProfileHandlers(onAccountDeleted) {
   dom.profileTrigger.addEventListener('click', () => {
     dom.profileView.hidden = false;
     dom.appContent.classList.add('profile-open');
@@ -115,5 +115,29 @@ export function setupProfileHandlers() {
     setProfilePhotoPreview('', false);
     dom.removeProfilePhotoButton.hidden = true;
     showMessage(dom.profileFeedback, 'Save your profile to remove the current photo.');
+  });
+
+  const deleteAccountForm = document.querySelector('#delete-account-form');
+  deleteAccountForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!window.confirm('Delete your account and all associated data? This cannot be undone.')) {
+      return;
+    }
+
+    const submitButton = deleteAccountForm.querySelector('button[type="submit"]');
+    submitButton.disabled = true;
+    showMessage(document.querySelector('#delete-account-feedback'), '');
+    try {
+      await api('/api/auth/delete-account', {
+        method: 'POST',
+        body: JSON.stringify({ password: deleteAccountForm.elements.password.value })
+      });
+      deleteAccountForm.reset();
+      onAccountDeleted();
+    } catch (error) {
+      showMessage(document.querySelector('#delete-account-feedback'), error.message, true);
+    } finally {
+      submitButton.disabled = false;
+    }
   });
 }

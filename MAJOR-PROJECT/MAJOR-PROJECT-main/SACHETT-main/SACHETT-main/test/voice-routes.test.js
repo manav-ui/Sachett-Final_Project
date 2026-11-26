@@ -10,7 +10,6 @@ const { createVoiceRoutes } = require('../src/voice-routes');
 
 const database = createDatabase(':memory:');
 const app = express();
-const { router: authRouter, requireUser } = createAuthRouter(database);
 const spawnedProcesses = [];
 const voiceRoutes = createVoiceRoutes(database, {
   detectorDirectory: path.dirname(__filename),
@@ -34,6 +33,9 @@ const voiceRoutes = createVoiceRoutes(database, {
     spawnedProcesses.push({ executable, args, options, child });
     return child;
   }
+});
+const { router: authRouter, requireUser } = createAuthRouter(database, {
+  onAccountDeleted: voiceRoutes.stopForUser
 });
 
 app.use(express.json());
@@ -88,6 +90,7 @@ async function request(pathname, options = {}) {
   });
   return {
     response,
+    headers: response.headers,
     body: response.status === 204 ? null : await response.json()
   };
 }
@@ -204,8 +207,22 @@ test('voice detection can be canceled or escalated with saved locations and SMS'
     body: JSON.stringify({ emergencyId: escalated.body.emergency.id })
   });
   assert.equal(ended.body.status, 'resolved');
-  const stopped = await request('/api/voice-monitor/stop', { method: 'POST', body: '{}' });
-  assert.equal(stopped.body.status, 'stopping');
-  const monitorStatus = await request('/api/voice-monitor/status');
-  assert.equal(monitorStatus.body.status, 'stopped');
+  const incorrectPassword = await request('/api/auth/delete-account', {
+    method: 'POST',
+    body: JSON.stringify({ password: 'incorrect-password' })
+  });
+  assert.equal(incorrectPassword.response.status, 401);
+  assert.ok(database.prepare('SELECT id FROM users WHERE id = ?').get(account.body.user.id));
+  assert.equal(spawnedProcesses[0].child.killed, false);
+
+  const deleted = await request('/api/auth/delete-account', {
+    method: 'POST',
+    body: JSON.stringify({ password: 'secure-voice-password' })
+  });
+  assert.equal(deleted.response.status, 204);
+  assert.match(deleted.headers.get('set-cookie'), /Max-Age=0/);
+  assert.equal(spawnedProcesses[0].child.killed, true);
+  for (const table of ['users', 'sessions', 'contacts', 'voice_alerts', 'voice_emergencies', 'voice_locations', 'voice_deliveries']) {
+    assert.equal(database.prepare(`SELECT COUNT(*) AS count FROM ${table}`).get().count, 0, table);
+  }
 });

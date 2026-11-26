@@ -65,6 +65,12 @@ function createVoiceRoutes(database, options = {}) {
     return monitor.child.killed ? 'stopping' : 'listening';
   }
 
+  function stopForUser(userId) {
+    if (monitor.child && monitor.userId === userId && !monitor.child.killed) {
+      monitor.child.kill();
+    }
+  }
+
   function getTrackingUrl(request, token) {
     const configuredBaseUrl = process.env.APP_BASE_URL?.replace(/\/+$/, '');
     const baseUrl = configuredBaseUrl || `${request.protocol}://${request.get('host')}`;
@@ -408,7 +414,7 @@ function createVoiceRoutes(database, options = {}) {
     response.json({ status: 'resolved', resolvedAt });
   });
 
-  return { webhookRouter, router };
+  return { webhookRouter, router, stopForUser };
 }
 
 module.exports = { createVoiceRoutes };

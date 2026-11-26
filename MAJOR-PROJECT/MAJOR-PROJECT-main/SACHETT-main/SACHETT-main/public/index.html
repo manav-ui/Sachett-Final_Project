@@ -106,6 +106,21 @@
           </div>
         </form>
         <p class="form-message" id="profile-feedback" role="status" aria-live="polite"></p>
+        <section class="delete-account-section" aria-labelledby="delete-account-title">
+          <div>
+            <p class="eyebrow">DANGER ZONE</p>
+            <h3 id="delete-account-title">Delete your account</h3>
+            <p class="muted">Permanently delete your account, contacts, and alert history. This cannot be undone.</p>
+          </div>
+          <form id="delete-account-form" class="delete-account-form">
+            <label>
+              <span>Confirm your password</span>
+              <input id="delete-account-password" name="password" type="password" autocomplete="current-password" maxlength="128" required>
+            </label>
+            <button class="button button-danger" type="submit">Delete account permanently</button>
+          </form>
+          <p class="form-message" id="delete-account-feedback" role="status" aria-live="polite"></p>
+        </section>
       </section>
 
       <section class="workspace" aria-label="Safety controls">

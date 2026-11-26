@@ -34,7 +34,7 @@ function hashSessionToken(token) {
   return crypto.createHash('sha256').update(token).digest('hex');
 }
 
-function createAuthRouter(database) {
+function createAuthRouter(database, options = {}) {
   const router = express.Router();
 
   function getRequestUser(request) {
@@ -171,6 +171,45 @@ function createAuthRouter(database) {
     if (token && /^[a-f0-9]{64}$/.test(token)) {
       database.prepare('DELETE FROM sessions WHERE token_hash = ?').run(hashSessionToken(token));
     }
+    clearSessionCookie(response);
+    response.status(204).end();
+  });
+
+  router.post('/auth/delete-account', async (request, response) => {
+    const user = getRequestUser(request);
+    if (!user) {
+      return response.status(401).json({ error: 'Please sign in to continue.' });
+    }
+
+    const password = typeof request.body.password === 'string' ? request.body.password : '';
+    if (!password || password.length > 128) {
+      return response.status(400).json({ error: 'Enter your password to delete your account.' });
+    }
+
+    const account = database.prepare(`
+      SELECT password_hash AS passwordHash, password_salt AS passwordSalt
+      FROM users
+      WHERE id = ?
+    `).get(user.id);
+    const passwordHash = await scrypt(password, account.passwordSalt, 64);
+    const expectedHash = Buffer.from(account.passwordHash, 'hex');
+    if (passwordHash.length !== expectedHash.length || !crypto.timingSafeEqual(passwordHash, expectedHash)) {
+      return response.status(401).json({ error: 'Password is incorrect. Your account was not deleted.' });
+    }
+
+    if (options.onAccountDeleted) {
+      options.onAccountDeleted(user.id);
+    }
+
+    database.exec('BEGIN IMMEDIATE');
+    try {
+      database.prepare('DELETE FROM users WHERE id = ?').run(user.id);
+      database.exec('COMMIT');
+    } catch (error) {
+      database.exec('ROLLBACK');
+      throw error;
+    }
+
     clearSessionCookie(response);
     response.status(204).end();
   });
