@@ -292,7 +292,7 @@ function createVoiceRoutes(database, options = {}) {
     }
 
     const trackingUrl = getTrackingUrl(request, trackingToken);
-    const smsBody = `EMERGENCY SOS: I need help! Last heard: '${voiceAlert.lastSentence}'. Track live location: ${trackingUrl}`;
+    const smsBody = `EMERGENCY SOS from ${request.user.name}: I need help! Last heard: '${voiceAlert.lastSentence}'. Track live location: ${trackingUrl}`;
     const configuration = getFast2SmsConfiguration();
     const saveDelivery = database.prepare(`
       INSERT INTO voice_deliveries (

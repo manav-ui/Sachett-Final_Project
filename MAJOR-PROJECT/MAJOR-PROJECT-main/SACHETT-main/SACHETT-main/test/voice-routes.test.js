@@ -169,7 +169,7 @@ test('voice detection can be canceled or escalated with saved locations and SMS'
   assert.equal(escalated.response.status, 201);
   assert.equal(escalated.body.deliveries[0].status, 'sent');
   const sms = smsRequests[0].url.searchParams.get('message');
-  assert.match(sms, /^EMERGENCY SOS: I need help! Last heard: 'Please help me now'\. Track live location: http:\/\/127\.0\.0\.1:/);
+  assert.match(sms, /^EMERGENCY SOS from Voice user: I need help! Last heard: 'Please help me now'\. Track live location: http:\/\/127\.0\.0\.1:/);
   assert.match(sms, /\/track\/[a-f0-9]{48}$/);
 
   const locationTimestamp = '2026-11-26T12:00:00.000Z';
