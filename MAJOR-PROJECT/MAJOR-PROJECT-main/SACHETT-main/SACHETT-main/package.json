@@ -1,0 +1,17 @@
+{
+  "name": "sachet-safety-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A local-first safety app MVP with emergency contacts, SOS alerts, and live location sharing.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}

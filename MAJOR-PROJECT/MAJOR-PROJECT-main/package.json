@@ -1,0 +1,9 @@
+{
+  "name": "sachet-launcher",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Root-level launcher for the Sachet safety app.",
+  "scripts": {
+    "start": "npm --prefix \"SACHETT-main\\SACHETT-main\" start"
+  }
+}

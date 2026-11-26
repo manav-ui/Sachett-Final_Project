@@ -21,14 +21,16 @@ Each recording cycle runs through six sequential stages locally on your machine:
 
 ```text
 Learning/
-├── run_sos.py                  # Main entry point; loads keywords, runs monitor, triggers emergency action
-├── voice_distress_module.py    # Core engine (recording, Whisper ASR, transliterator, fuzzy matcher, alarm)
-├── keywords.json               # Configurable distress phrases, alert messages, and similarity thresholds
-├── model.bin                   # Quantized CTranslate2 (INT8) fine-tuned Whisper model weights
-├── config.json                 # Model architecture configuration
-├── tokenizer.json              # Whisper vocabulary tokenizer
-├── preprocessor_config.json    # Audio feature extractor settings (16 kHz log-Mel spectrogram)
-└── vocabulary.json             # Token-to-ID mapping
+├── .venv/                       # Keep the Windows virtual environment at the workspace root
+└── destress_signal/
+    ├── run_sos.py               # Entry point; loads keywords, runs monitor, and sends SACHETT alerts
+    ├── voice_distress_module.py # Recording, Whisper ASR, fuzzy matching, and warning beep
+    ├── keywords.json            # Configurable distress phrases and thresholds
+    ├── model.bin                # Quantized CTranslate2 model weights
+    ├── config.json              # Model architecture configuration
+    ├── tokenizer.json           # Whisper vocabulary tokenizer
+    ├── preprocessor_config.json # Audio feature extractor settings
+    └── vocabulary.json          # Token-to-ID mapping
 ```
 
 ---
@@ -40,7 +42,7 @@ Learning/
 * A working internal or external microphone
 
 ### 2. Create a Virtual Environment & Install Dependencies
-Open a terminal inside the project folder and run:
+Open a terminal inside the `Learning` workspace and run:
 
 ```powershell
 python -m venv .venv
@@ -80,7 +82,7 @@ Customize the distress phrases you want the system to detect in `keywords.json`.
 Loads your custom `keywords.json` and your local fine-tuned model folder:
 
 ```powershell
-python run_sos.py
+.\.venv\Scripts\python.exe .\destress_signal\run_sos.py
 ```
 
 * Speak any configured phrase (such as *"mujhe bachao"* or *"help me"*) during a recording window to trigger the alarm.
@@ -90,7 +92,7 @@ python run_sos.py
 You can also run `voice_distress_module.py` directly using its built-in default keywords and command-line flags:
 
 ```powershell
-python voice_distress_module.py --duration 3 --model base
+.\.venv\Scripts\python.exe .\destress_signal\voice_distress_module.py --duration 3 --model base
 ```
 
 * `--duration`: Chunk recording length in seconds (`3` or `5`).
@@ -98,19 +100,15 @@ python voice_distress_module.py --duration 3 --model base
 
 ---
 
-## Extending Emergency Actions
+## SACHETT Integration
 
-To send an SMS, email, desktop notification, or API webhook when a distress keyword is confirmed, add your integration inside `trigger_emergency_action(alert_data: dict)` in `run_sos.py`:
-
-```python
-def trigger_emergency_action(alert_data: dict) -> None:
-    print("\n--- EMERGENCY ACTION TRIGGERED ---")
-    print(f"Matched Keyword : {alert_data['phrase']}")
-    print(f"Spoken Words    : {alert_data['matched_text']}")
-    print(f"Match Confidence: {alert_data['score'] * 100:.1f}%")
-    print(f"Alert Message   : {alert_data['alert']}")
-    # Add Twilio SMS, SMTP email, or FastAPI alert call here
-```
+Start voice recording from the signed-in SACHETT dashboard. Express launches
+`destress_signal/run_sos.py` with the workspace `.venv` and supplies the
+`SACHETT_WEBHOOK_URL`. The dashboard gives a 10-second false-alarm window before
+emergency SMS and live location sharing begin. Configure `FAST2SMS_API_KEY` on
+the SACHETT server for SMS delivery and `APP_BASE_URL` to create a public
+tracking link. Live location requires browser permission and a secure browser
+context (HTTPS or localhost).
 
 ---
 

@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f5f2">
+    <title>Sachet | Personal safety</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Sachet home">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>Sachet</span>
+      </a>
+      <div class="account-controls" id="account-controls" hidden>
+        <button class="profile-trigger" id="profile-trigger" type="button" aria-label="Open your profile">
+          <span class="profile-trigger-avatar">
+            <img id="account-photo" alt="" hidden>
+            <span id="account-initials" aria-hidden="true">?</span>
+          </span>
+          <span class="profile-trigger-name" id="account-name"></span>
+        </button>
+        <button class="button button-secondary" id="logout-button" type="button">Sign out</button>
+      </div>
+    </header>
+
+    <main class="auth-layout" id="auth-screen">
+      <section class="card auth-card" aria-labelledby="auth-title">
+        <p class="eyebrow">PERSONAL SAFETY</p>
+        <h1 id="auth-title">Welcome to Sachet</h1>
+        <p class="muted">Sign in to access your emergency contacts and alerts on any of your devices, or create a new account.</p>
+        <form id="login-form" class="auth-form">
+          <h2>Sign in</h2>
+          <label>
+            <span>Email</span>
+            <input id="login-email" name="email" type="email" autocomplete="username" maxlength="254" required>
+          </label>
+          <label>
+            <span>Password</span>
+            <input id="login-password" name="password" type="password" autocomplete="current-password" maxlength="128" required>
+          </label>
+          <button class="button button-primary" type="submit">Sign in</button>
+        </form>
+        <form id="register-form" class="auth-form">
+          <h2>Create account</h2>
+          <label>
+            <span>Your name</span>
+            <input id="register-name" name="name" autocomplete="name" maxlength="80" required>
+          </label>
+          <label>
+            <span>Email</span>
+            <input id="register-email" name="email" type="email" autocomplete="username" maxlength="254" required>
+          </label>
+          <label>
+            <span>Password <small>(at least 8 characters)</small></span>
+            <input id="register-password" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required>
+          </label>
+          <button class="button button-secondary" type="submit">Create account</button>
+        </form>
+        <p class="form-message auth-feedback" id="auth-feedback" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+
+    <main class="layout" id="app-content" hidden>
+      <section class="intro">
+        <p class="welcome-message" id="welcome-message">Hello</p>
+        <p class="welcome-prompt">How can we help you today?</p>
+        <p class="eyebrow">PERSONAL SAFETY</p>
+        <h1>Help is closer<br>than you think.</h1>
+        <p class="intro-copy">Keep your trusted people close. If you need help, share your location with them in seconds.</p>
+        <div class="privacy-note">
+          <span class="privacy-icon" aria-hidden="true">◎</span>
+          <p>Your location is only requested when you send an SOS or while an alert is active.</p>
+        </div>
+      </section>
+
+      <section class="card profile-card" id="profile-view" aria-labelledby="profile-title" hidden>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">YOUR ACCOUNT</p>
+            <h2 id="profile-title">Your profile</h2>
+          </div>
+        </div>
+        <button class="button button-secondary profile-back" id="profile-back" type="button">← Back to Sachet</button>
+        <form id="profile-form" class="profile-form">
+          <div class="profile-avatar" aria-label="Profile picture preview">
+            <img id="profile-photo-preview" alt="Your profile picture" hidden>
+            <span id="profile-initials" aria-hidden="true">?</span>
+          </div>
+          <div class="profile-fields">
+            <label>
+              <span>Name</span>
+              <input id="profile-name" name="name" autocomplete="name" maxlength="80" required>
+            </label>
+            <label>
+              <span>Profile picture</span>
+              <input id="profile-photo-input" name="photo" type="file" accept="image/png,image/jpeg,image/webp">
+              <small>PNG, JPEG, or WebP; up to 2 MB.</small>
+            </label>
+            <div class="profile-actions">
+              <button class="button button-secondary" type="submit">Save profile</button>
+              <button class="button button-text" id="remove-profile-photo" type="button" hidden>Remove photo</button>
+            </div>
+          </div>
+        </form>
+        <p class="form-message" id="profile-feedback" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="workspace" aria-label="Safety controls">
+        <section class="card contacts-card" aria-labelledby="contacts-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">YOUR PEOPLE</p>
+              <h2 id="contacts-title">Emergency contacts</h2>
+            </div>
+            <span class="count-pill" id="contact-count">0 added</span>
+          </div>
+          <p class="muted">Add trusted contacts with Indian mobile numbers (10 digits, or +91 followed by 10 digits).</p>
+          <form id="contact-form" class="contact-form">
+            <label>
+              <span>Name</span>
+              <input id="contact-name" name="name" autocomplete="name" maxlength="80" placeholder="e.g. Maya" required>
+            </label>
+            <label>
+              <span>Phone number</span>
+              <input id="contact-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="16" placeholder="9876543210 or +91 9876543210" pattern="(\+91[\s-]?)?[6-9][0-9]{9}" required>
+            </label>
+            <button class="button button-secondary" type="submit">Add contact <span aria-hidden="true">+</span></button>
+          </form>
+          <p class="form-message" id="contact-feedback" role="status" aria-live="polite"></p>
+          <ul class="contact-list" id="contact-list" aria-live="polite"></ul>
+        </section>
+
+        <section class="card sos-card" aria-labelledby="sos-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">NEED HELP NOW?</p>
+              <h2 id="sos-title">Send an SOS</h2>
+            </div>
+            <span class="live-indicator"><span></span> READY</span>
+          </div>
+          <p class="muted">Your contacts receive an SMS with a map link for your location when you send SOS. This app continues updating your location while the alert is active.</p>
+          <label class="message-label" for="emergency-message">Message to your contacts <span>optional</span></label>
+          <textarea id="emergency-message" rows="2" maxlength="500" placeholder="Hello, this side I need help."></textarea>
+          <button class="sos-button" id="sos-button" type="button" disabled>
+            <span class="sos-icon" aria-hidden="true">!</span>
+            <span><strong id="sos-button-label">Add a contact to enable SOS</strong><small>Location permission is needed to alert your circle</small></span>
+          </button>
+          <div class="alert-panel" id="alert-panel" hidden>
+            <div class="alert-panel-heading">
+              <div><span class="active-dot"></span><strong>Alert active</strong></div>
+              <span id="alert-since"></span>
+            </div>
+            <p id="alert-feedback" role="status" aria-live="polite"></p>
+            <a id="tracking-link" href="#" target="_blank" rel="noreferrer" hidden>View location on this device</a>
+            <button class="button button-safe" id="safe-button" type="button">I’m safe — end sharing</button>
+          </div>
+          <section class="voice-monitor-panel" aria-labelledby="voice-monitor-title">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">HANDS-FREE SAFETY</p>
+                <h3 id="voice-monitor-title">Voice distress detection</h3>
+              </div>
+              <span class="voice-status" id="voice-monitor-status">Stopped</span>
+            </div>
+            <p class="muted">Detect configured distress phrases locally on this computer. Keep Sachet open to confirm or cancel an alert.</p>
+            <button class="button button-secondary voice-monitor-toggle" id="voice-monitor-toggle" type="button">Start Voice Recording</button>
+            <p class="form-message" id="voice-monitor-feedback" role="status" aria-live="polite"></p>
+          </section>
+          <section class="voice-emergency-panel" id="voice-emergency-panel" aria-labelledby="voice-emergency-title" hidden>
+            <p class="eyebrow">EMERGENCY IN PROGRESS</p>
+            <h3 id="voice-emergency-title">Live location is being shared</h3>
+            <p id="voice-emergency-feedback" role="status" aria-live="polite"></p>
+            <a id="voice-tracking-link" href="#" target="_blank" rel="noreferrer">Open live tracking link</a>
+            <button class="button button-danger" id="end-voice-emergency" type="button">End Emergency</button>
+          </section>
+          <p class="emergency-disclaimer">For immediate danger, contact your local emergency service directly. This app is not a replacement for emergency services.</p>
+        </section>
+      </section>
+
+      <section class="history-section" aria-labelledby="history-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">RECENT ACTIVITY</p>
+            <h2 id="history-title">Alert history</h2>
+          </div>
+        </div>
+        <div id="alert-history" class="history-list"><p class="muted">No alerts yet.</p></div>
+      </section>
+      <p class="footer-note">Location sharing requires permission and an internet connection. Set FAST2SMS_API_KEY on the server to send an SOS map link by SMS. The map link shows the location captured when SOS was pressed.</p>
+    </main>
+    <section class="voice-alert-overlay" id="voice-alert-overlay" role="alertdialog" aria-modal="true" aria-labelledby="voice-alert-title" hidden>
+      <div class="voice-alert-dialog">
+        <p class="eyebrow">VOICE DISTRESS DETECTED</p>
+        <h2 id="voice-alert-title">Possible emergency</h2>
+        <p class="voice-alert-keyword" id="voice-alert-keyword"></p>
+        <p class="voice-alert-sentence" id="voice-alert-sentence"></p>
+        <p class="voice-alert-countdown" id="voice-alert-countdown" aria-live="assertive"></p>
+        <p class="voice-alert-feedback" id="voice-alert-feedback" role="status" aria-live="polite"></p>
+        <button class="button button-danger voice-cancel-alert" id="cancel-voice-alert" type="button">STOP ALERT (False Alarm)</button>
+      </div>
+    </section>
+  </body>
+</html>

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f5f2">
+    <title>Live location | Sachet</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/track.js" defer></script>
+  </head>
+  <body class="tracking-page">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Sachet home">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>Sachet</span>
+      </a>
+      <span class="local-badge"><span aria-hidden="true"></span> Private tracking link</span>
+    </header>
+    <main class="tracking-card card">
+      <p class="eyebrow">SACHET LOCATION SHARE</p>
+      <h1 id="tracking-title">Loading shared location…</h1>
+      <p class="muted" id="tracking-message"></p>
+      <div class="map-preview" aria-hidden="true">◎</div>
+      <a class="button button-primary map-link" id="map-link" href="#" target="_blank" rel="noreferrer" hidden>Open location in maps</a>
+      <p class="updated-label" id="updated-label" role="status" aria-live="polite"></p>
+      <p class="tracking-disclaimer">This private link shows location updates while the alert is active. Only share it with people you trust.</p>
+    </main>
+  </body>
+</html>
